@@ -1,0 +1,7 @@
+issue,evidence,decision,impact
+Target leakage,casual + registered equals cnt in every row,Remove both components before modeling,Leaked RMSE = 0.00; honest temporal CV RMSE = 81.70
+Identifier without predictive meaning,instant is only a row sequence,Remove instant,Prevents the model from using an accidental time proxy
+Cyclical calendar variables,Hour 23 is close to hour 0 and month 12 to month 1,Encode hour and month with sine and cosine,Preserves circular distance
+Redundant temperature variables,temperature and apparent_temperature measure closely related concepts,Keep temperature and exclude apparent_temperature from modeling,Reduces instability in linear coefficients
+Temporal dependence,Future rows must not predict the past,Use chronological holdout and TimeSeriesSplit with a 24-hour gap,Produces a realistic estimate for future periods
+Skewed non-negative target,Rental peaks create a long right tail,Compare original and log1p targets inside temporal CV,Target scale is selected without consulting the test set

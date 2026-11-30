@@ -1,0 +1,133 @@
+{
+  "project": "Machine Learning 2026.2, Track 3: Mobility and subscriptions",
+  "scopes": {
+    "shared": "Work that serves both fronts, such as the repository, the README, the planning and the restructuring of the notebooks.",
+    "regression": "Bike Sharing regression notebook (notebooks/01_regression.ipynb).",
+    "classification": "Telco Customer Churn classification notebook (notebooks/02_classification.ipynb)."
+  },
+  "fields": {
+    "literal_prompt": "Message as the author wrote it, in its original language. Spelling was corrected and the wording was not changed.",
+    "literal_prompt_language": "Language of literal_prompt (pt or en).",
+    "literal_prompt_en": "English translation of literal_prompt, present only when the original is not in English. It is a translation, not the text typed by the author.",
+    "ai_role": "What the AI produced or explained.",
+    "discarded_or_corrected": "What was rejected, corrected or changed by the author.",
+    "validation": "How the result was checked."
+  },
+  "notes": [
+    "Entries migrated from the notebooks and from reports/prompts_arthur_classification.json keep their original wording and language.",
+    "Prompts in Portuguese were compiled from the chat history of the regression ETL and EDA work and should be checked against the original chat before submission.",
+    "The author of the regression and shared entries was taken from the commit history of the repository and should be confirmed."
+  ],
+  "entries": [
+    {
+      "id": "shared-01",
+      "scope": "shared",
+      "author": "Hallason Matias da Silva",
+      "ai_tool": "Claude (Anthropic)",
+      "step": "Repository restructuring",
+      "notebook_section": "Both notebooks, README, requirements, datas/ and reports/",
+      "literal_prompt": "Me ajude a corrigir a estrutura do projeto. A ordem dos notebooks não está correta: deve ser ETL, EDA, qualidade de dados, modelagem, avaliação e estatística, e interpretação. A interpretação da regressão está em português e deve estar em inglês. A parte inicial de cada notebook não precisa se repetir, pois pode ficar no README. Indique versões específicas no requirements, sem usar >=. A pasta deve se chamar datas, não faz sentido uma no singular e as outras no plural, e o código deve ser atualizado. Remova do notebook a seção de registro de uso de IA e crie um arquivo único em reports, em JSON, que indique se cada prompt é shared, regression ou classification. Todo o conteúdo de classificação deve ficar em uma pasta específica, como acontece com regression. Inclua também um prompt bem elaborado em inglês referente a este pedido.",
+      "literal_prompt_language": "pt",
+      "literal_prompt_en": "Help me fix the project structure. The notebook order is not correct: it must be ETL, EDA, data quality, modeling, evaluation and statistics, and interpretation. The regression interpretation is in Portuguese and must be in English. The opening part of each notebook does not need to repeat, since it can live in the README. Pin specific versions in requirements, without using >=. The folder must be called datas, since it makes no sense for one to be singular and the others plural, and the code must be updated. Remove the AI usage log section from the notebook and create a single JSON file in reports that indicates whether each prompt is shared, regression or classification. All classification content must live in a specific folder, as regression does. Also include a well-elaborated prompt in English for this request.",
+      "ai_role": "Reordered the notebook sections, translated the regression interpretation to English, moved the notebook headers to the README, pinned the dependency versions, renamed the data folder to datas, moved the Telco files into datas/raw/telco_churn and datas/processed/telco_churn, updated the notebook paths, removed the AI usage sections from the notebooks and created this file from the existing logs.",
+      "discarded_or_corrected": "The data quality section of the regression notebook now comes before modeling. Its leakage row needs the cross-validated error, so that value is completed in section 5.5 after model selection.",
+      "validation": "Both notebooks were executed from the first cell to the last one in the new order, with the pinned versions and the new paths."
+    },
+    {
+      "id": "regression-evaluation-01",
+      "scope": "regression",
+      "author": "Vinícius de Almeida Silva",
+      "ai_tool": "Gemini (Google)",
+      "step": "Evaluation and statistics",
+      "notebook_section": "6. Evaluation and statistics",
+      "literal_prompt": null,
+      "note": "The literal prompt was not recorded in the notebook log. The author should add it.",
+      "ai_role": "Structure for test metrics, bootstrap confidence interval, paired Wilcoxon comparison, residual plots and feature importance.",
+      "discarded_or_corrected": "Integration correction: the final model is now fixed by temporal cross-validation before the test is opened, the fallback modeling was removed, feature importance uses permutation instead of impurity, and executable assertions verify the evaluation contract.",
+      "validation": "Migrated from the notebook log without a validation statement."
+    },
+    {
+      "id": "classification-etl-01",
+      "scope": "classification",
+      "author": "Arthur Azevedo Costa de Paula",
+      "ai_tool": "Gemini",
+      "step": "ETL",
+      "notebook_section": "2. ETL",
+      "author_id": "16457",
+      "checklist_items": [
+        "Download dataset to data/raw (adapted from checklist item)",
+        "Record source, access date and original size",
+        "Convert TotalCharges to numeric, with blanks as missing",
+        "Remove customerID",
+        "Convert Churn to 0 and 1",
+        "Standardize column names and categories",
+        "Check duplicates and missing values",
+        "Save the clean data to data/processed",
+        "Write the data dictionary (column, type, meaning, unit, transformation)"
+      ],
+      "literal_prompt": "Can you help me organize the python ETL steps for the telco churn dataset? I need to log the source, access date and size, turn TotalCharges into numeric keeping blanks as missing, drop customerID, map Churn to 0 and 1, standardize column names and categories, check duplicates and missing values, save the cleaned data to data/processed, and build a data dictionary with column, type, meaning, unit and transformation.",
+      "literal_prompt_language": "en",
+      "ai_role": "Estruturação das células de extração, limpeza e padronização (ETL), montagem do dicionário de dados e organização dos testes de diagnóstico e comparação antes/depois para o diário de qualidade da base *Telco Customer Churn*.",
+      "discarded_or_corrected": "I spotted the generic hour.csv item right in the Trello checklist, checked the official Telco Customer Churn documentation for the real dataset structure and fields, and adjusted the paths and column logic accordingly; I also avoided filling TotalCharges blanks upfront during ETL so nothing leaks before splitting train and test.",
+      "validation": "ran from scratch in colab, checked dimensions (7043 rows and 20 columns after removing customerID), verified Churn encoding, column standardization, saved files, and data dictionary"
+    },
+    {
+      "id": "classification-quality-01",
+      "scope": "classification",
+      "author": "Arthur Azevedo Costa de Paula",
+      "ai_tool": "Gemini",
+      "step": "Data quality log",
+      "notebook_section": "4. Qualidade de dados",
+      "author_id": "16457",
+      "checklist_items": [
+        "TotalCharges read as text, with blanks",
+        "customerID without predictive value",
+        "Minority positive class (class imbalance)",
+        "Redundant categories such as \"No internet service\"",
+        "Look for other problems (duplicates, outliers, redundant columns)",
+        "Log each problem with evidence and decision",
+        "Measure the metric before and after the fix for at least 1 problem"
+      ],
+      "literal_prompt": "can you give me a hand structuring the data quality checks for telco churn? I want to cover TotalCharges coming in as text with blanks, customerID having no predictive value, Churn class imbalance, redundant categories like No internet service, plus checking for duplicates, outliers and redundant columns, logging evidence and decisions for each one, and comparing metrics before and after a fix.",
+      "literal_prompt_language": "en",
+      "ai_role": "Estruturação das células de extração, limpeza e padronização (ETL), montagem do dicionário de dados e organização dos testes de diagnóstico e comparação antes/depois para o diário de qualidade da base *Telco Customer Churn*.",
+      "discarded_or_corrected": "I pushed back on dropping or filling missing values right away before splitting data, and adjusted the duplicate check to ignore customerID so I could catch the actual 22 duplicate feature rows.",
+      "validation": "checked the 11 blank TotalCharges cases, customerID, class imbalance, redundant categories, 22 duplicate rows, logged evidence and decisions, and verified before/after metrics in colab",
+      "notebook_validation_statement": "Todo o código foi executado integralmente no Google Colab, com conferência manual dos caminhos gerados (`data/raw/` e `data/processed/`), das dimensões da base (`7.043` linhas e `20` colunas após remoção de `customerID`) e dos valores ausentes em `totalcharges` (`11` ocorrências). O impacto é medido pela completude e pela cobertura preservada; nenhuma métrica do teste é consultada antes da avaliação final."
+    },
+    {
+      "id": "classification-eda-01",
+      "scope": "classification",
+      "author": "Vinícius de Almeida Silva",
+      "ai_tool": "Gemini (Google)",
+      "step": "EDA and hypothesis tests",
+      "notebook_section": "3. EDA e Testes de Hipótese",
+      "literal_prompt": null,
+      "note": "The literal prompt was not recorded in the notebook log. The author should add it.",
+      "ai_role": "Ajuda para estruturar o código das análises exploratórias (perfilamento, estatísticas univariadas e bivariadas), gerar os gráficos comparativos e montar a lógica dos testes de hipótese estatísticos da base *Telco Customer Churn*.",
+      "discarded_or_corrected": null,
+      "validation": "Rodei todo o notebook no Codespace e conferi manualmente cada tabela, gráfico e resultado estatístico gerado (como o desbalanceamento de `26,5%` no `Churn`, os outliers via IQR, as matrizes de Pearson/Spearman e os *p-valores* e tamanhos de efeito das 3 hipóteses), além de ajustar a visualização dos rótulos."
+    },
+    {
+      "id": "classification-modeling-01",
+      "scope": "classification",
+      "author": "André Luís Gomes da Silva Filho",
+      "ai_tool": "Claude (Anthropic), modelo Claude Opus 5.5",
+      "step": "Modeling",
+      "notebook_section": "5. Modelagem",
+      "author_id": "855160",
+      "literal_prompt": null,
+      "note": "The literal prompt was not recorded in the notebook log. The author should add it.",
+      "ai_role": "Usamos a IA como apoio na implementação da etapa de modelagem, a partir das tasks que já tínhamos definido no Trello. Ela ajudou a montar a primeira versão do código (split estratificado, pipeline de pré-processamento, baseline e busca de hiperparâmetros) e a discutir duas escolhas: usar PR-AUC como métrica da busca e comparar class_weight com SMOTE dentro do pipeline. Também usamos a IA para entender um erro de ambiente ao rodar o notebook localmente no VS Code (numpy e pandas não instalados no kernel).",
+      "discarded_or_corrected": "Revisamos o código antes de incorporar. Mantivemos a PR-AUC por fazer sentido para o nosso problema (o limiar será escolhido depois, pelo custo do erro). Aceitamos a regra de escolher a estratégia de balanceamento mais simples quando a diferença entre elas fica dentro da variação dos folds, porque na prática as três empataram.",
+      "validation": "Rodamos o notebook do início ao fim no Colab (A1) e repetimos a execução para conferir os mesmos scores com a semente 42 (A2). Conferimos que o X_test não é usado em nenhum fit da seção (A4) e que os números citados no texto batem com as tabelas geradas (A6)."
+    }
+  ],
+  "reflections": [
+    {
+      "scope": "classification",
+      "author": "Arthur Azevedo Costa de Paula",
+      "text": "Using AI helped me get the boilerplate structure for the ETL steps, data dictionary, and quality checks moving faster, especially when organizing everything against my Trello checklist. At the same time, it still leans on generic assumptions if you don't watch closely—so I cross-checked the official Telco dataset docs, caught the template mismatch early in Trello, and kept missing/duplicate handling grounded in the actual data instead of taking shortcuts."
+    }
+  ]
+}
