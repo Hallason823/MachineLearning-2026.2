@@ -43,5 +43,4 @@ Notebooks run end to end on Google Colab (Runtime > Run all).
 - Arthur Azevedo Costa de Paula
 - Dayvson da Conceição de Moura
 - Hallason Matias da Silva
-- José Heitor Felix Guimarães
 - Vinícius de Almeida Silva
