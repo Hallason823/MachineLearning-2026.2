@@ -3,10 +3,10 @@
 Final project for the Machine Learning course (2026.2), Internet Systems program. Instructor: Anthony Lins.
 Track 3: Mobility and subscriptions.
 
-| Task           | Dataset                         | Target          | Notebook                            |
-|----------------|---------------------------------|-----------------|-------------------------------------|
-| Regression     | Bike Sharing, hourly (UCI #275) | `total_rentals` | `notebooks/01_regression.ipynb`     |
-| Classification | Telco Customer Churn (IBM)      | `Churn`         | `notebooks/02_classification.ipynb` |
+| Task           | Dataset                         | Target          | Notebook                            | Google Colab |
+|----------------|---------------------------------|-----------------|-------------------------------------|--------------|
+| Regression     | Bike Sharing, hourly (UCI #275) | `total_rentals` | `notebooks/01_regression.ipynb`     | [Open](https://colab.research.google.com/drive/1RldXQqoiYQ3KxD3lOyAnV3PB-AvIt0Pa?usp=sharing) |
+| Classification | Telco Customer Churn (IBM)      | `Churn`         | `notebooks/02_classification.ipynb` | [Open](https://colab.research.google.com/drive/1-bpsG4oW_zJDqyoYZi3M6Ommr6VshX6c?usp=sharing) |
 
 Dataset sources: [Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), [Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d).
 
