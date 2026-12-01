@@ -54,6 +54,39 @@ Dependency versions are pinned in `requirements.txt`. Notebooks run end to end o
 - Preprocessing and resampling run inside `Pipeline` objects.
 - AI usage is logged in `reports/ai_usage_log.json`, where each entry has the scope `shared`, `regression` or `classification`.
 
+## Streamlit application
+
+The Streamlit application exposes the two final pipelines without retraining them on each request:
+
+- churn probability and retention prioritization using the threshold selected on out-of-fold training predictions;
+- a historical Bike Sharing demand simulator restricted to Washington, D.C., in 2011 and 2012.
+
+Generate the fitted artifacts from the repository root:
+
+```bash
+python scripts/export_models.py
+```
+
+The command creates the two fitted pipelines and their metadata in `artifacts/`. Start the application with:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+The application is an academic demonstration. It must not receive real customer data or make automatic decisions about prices, benefits, service restrictions or customer treatment.
+
+## Streamlit Community Cloud
+
+The deployment uses `streamlit_app.py` as its entrypoint and requires Python 3.14, matching the runtime used to serialize the model artifacts. In Streamlit Community Cloud:
+
+1. connect this GitHub repository;
+2. select the `main` branch;
+3. select `streamlit_app.py` as the main file;
+4. open Advanced settings and select Python 3.14;
+5. deploy and validate both prediction pages.
+
+The repository includes the serialized artifacts because the deployed application does not train models during startup. Dependency versions are pinned in `requirements.txt` to keep the serialized pipelines compatible with the hosting environment.
+
 ## Authors
 
 - André Luís Gomes da Silva Filho
