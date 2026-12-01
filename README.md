@@ -58,6 +58,8 @@ Dependency versions are pinned in `requirements.txt`. Notebooks run end to end o
 
 The Streamlit application exposes the two final pipelines without retraining them on each request:
 
+Public application: [unicap-ap-maq.streamlit.app](https://unicap-ap-maq.streamlit.app/)
+
 - churn probability and retention prioritization using the threshold selected on out-of-fold training predictions;
 - a historical Bike Sharing demand simulator restricted to Washington, D.C., in 2011 and 2012.
 
