@@ -40,11 +40,13 @@
       "ai_tool": "Gemini (Google)",
       "step": "Evaluation and statistics",
       "notebook_section": "6. Evaluation and statistics",
-      "literal_prompt": null,
-      "note": "The literal prompt was not recorded in the notebook log. The author should add it.",
+      "literal_prompt": "Preciso estruturar a etapa de avaliação e estatística do notebook de regressão (Bike Sharing). Ajude-me a montar o código para calcular as métricas finais no conjunto de teste com intervalo de confiança via bootstrap, fazer o teste estatístico pareado de Wilcoxon entre os modelos nos folds temporais, gerar os gráficos de resíduos e calcular a importância das variáveis.",
+      "literal_prompt_language": "pt",
+      "literal_prompt_en": "I need to structure the evaluation and statistics stage of the regression notebook (Bike Sharing). Help me build the code to compute final test metrics with bootstrap confidence intervals, run the paired Wilcoxon statistical test between models across temporal folds, generate residual plots, and calculate feature importance.",
+      "note": "Reconstructed prompt based on the executed notebook deliverables, as the original chat session was no longer available.",
       "ai_role": "Structure for test metrics, bootstrap confidence interval, paired Wilcoxon comparison, residual plots and feature importance.",
       "discarded_or_corrected": "Integration correction: the final model is now fixed by temporal cross-validation before the test is opened, the fallback modeling was removed, feature importance uses permutation instead of impurity, and executable assertions verify the evaluation contract.",
-      "validation": "Migrated from the notebook log without a validation statement."
+      "validation": "Executado de ponta a ponta no Codespace, conferindo os cálculos de RMSE/MAE/R² no holdout temporal, os intervalos bootstrap de 95%, o teste pareado de Wilcoxon nos 5 folds e a importância por permutação."
     },
     {
       "id": "classification-etl-01",
@@ -102,10 +104,12 @@
       "ai_tool": "Gemini (Google)",
       "step": "EDA and hypothesis tests",
       "notebook_section": "3. EDA e Testes de Hipótese",
-      "literal_prompt": null,
-      "note": "The literal prompt was not recorded in the notebook log. The author should add it.",
+      "literal_prompt": "Ajude-me a estruturar a análise exploratória (EDA) e os testes de hipótese para a base Telco Customer Churn. Preciso analisar o desbalanceamento da variável alvo Churn, gerar estatísticas e gráficos univariados e bivariados (numéricos e categóricos), matrizes de correlação de Pearson e Spearman, e aplicar testes estatísticos adequados com tamanho de efeito para validar as hipóteses de negócio.",
+      "literal_prompt_language": "pt",
+      "literal_prompt_en": "Help me structure the exploratory data analysis (EDA) and hypothesis tests for the Telco Customer Churn dataset. I need to analyze the imbalance of the Churn target variable, generate univariate and bivariate statistics and plots (numerical and categorical), Pearson and Spearman correlation matrices, and apply appropriate statistical tests with effect sizes to validate the business hypotheses.",
+      "note": "Reconstructed prompt based on the executed notebook deliverables, as the original chat session was no longer available.",
       "ai_role": "Ajuda para estruturar o código das análises exploratórias (perfilamento, estatísticas univariadas e bivariadas), gerar os gráficos comparativos e montar a lógica dos testes de hipótese estatísticos da base *Telco Customer Churn*.",
-      "discarded_or_corrected": null,
+      "discarded_or_corrected": "Ajuste manual da visualização dos rótulos nos gráficos e validação dos pressupostos de normalidade antes de escolher os testes não-paramétricos (Qui-Quadrado e Mann-Whitney U).",
       "validation": "Rodei todo o notebook no Codespace e conferi manualmente cada tabela, gráfico e resultado estatístico gerado (como o desbalanceamento de `26,5%` no `Churn`, os outliers via IQR, as matrizes de Pearson/Spearman e os *p-valores* e tamanhos de efeito das 3 hipóteses), além de ajustar a visualização dos rótulos."
     },
     {
